@@ -15,9 +15,11 @@ form.addEventListener('submit', event => {
   const row = addOrderRow(drink);
   const order = makeOrder(delay, shouldResolve);
   order.then(value => {
+    row.classList.add('row-ok');
     row.textContent = `✅ ${drink} · готове за ${value} ms`;
   });
   order.catch(value => {
+    row.classList.add('row-err');
     row.textContent = `❌ ${drink} · скасовано · ${value} ms`;
   });
   order.finally(() => {
