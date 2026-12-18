@@ -15,6 +15,16 @@ form.addEventListener('submit', event => {
   const delay = PREP_TIME[drink];
   const shouldResolve = state === 'fulfilled';
   const row = addOrderRow(drink);
+  const order = makeOrder(delay, shouldResolve);
+  order.then(value => {
+    row.textContent = `✅ ${drink} · готове за ${value} ms`;
+  });
+  order.catch(value => {
+    row.textContent = `❌ ${drink} · скасовано · ${value} ms`;
+  });
+  order.finally(() => {
+    row.textContent += ` · ${new Date().toLocaleTimeString('uk-UA')}`;
+  });
 });
 
 const orderLog = document.querySelector('.order-log');
@@ -37,5 +47,3 @@ function addOrderRow(drink) {
   orderLog.append(li);
   return li;
 }
-
-form.addEventListener('submit');
