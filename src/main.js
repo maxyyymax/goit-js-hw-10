@@ -14,6 +14,7 @@ form.addEventListener('submit', event => {
   const state = formData.get('state');
   const delay = PREP_TIME[drink];
   const shouldResolve = state === 'fulfilled';
+  const row = addOrderRow(drink);
 });
 
 const orderLog = document.querySelector('.order-log');
